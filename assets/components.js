@@ -246,7 +246,7 @@
     banner.innerHTML = `
       <div class="cookie-text">
         <strong>Podemos usar cookies?</strong> Com o seu aceite, usamos cookies do Google e da Meta para medir
-        visitas e anúncios, e um identificador da própria escola, válido por 180 dias, que reconhece quando você
+        visitas e anúncios, e um identificador da própria escola, válido por até 180 dias, que reconhece quando você
         volta. Se você entrar em contato, ligamos as páginas que você viu ao seu atendimento. Se recusar, o site
         funciona normalmente. <a href="/privacidade/">Política de Privacidade</a>.
       </div>

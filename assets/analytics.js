@@ -127,7 +127,7 @@
   // sessão aleatório que morre com a aba e utm da URL). Sem aceite NÃO vai o
   // código do clique do anúncio e nada persiste depois de fechar a aba.
   // Com o aceite: `consent: true`, o código do clique, o domínio de onde a
-  // pessoa veio e um identificador próprio (cookie `lumied_visitante`, 180
+  // pessoa veio e um identificador próprio (cookie `lumied_visitante`, até 180
   // dias), que reconhece quem volta. Retirar o aceite apaga o cookie e pede ao
   // servidor para esquecer.
   var LUMIED_URL = 'https://maplebearcaxias.lumied.com.br/api/track/pageview';
@@ -216,6 +216,8 @@
       var visitante = lerVisitante();
       if (!visitante) return;
       gravarVisitante('', 0);
+      // a aba troca de código: visita nova não se junta à que foi esquecida
+      sessionStorage.removeItem('lumied_sessao');
       mandar({ escola: 'maplebearcaxias', visitante: visitante, acao: 'esquecer' });
     } catch (e) { /* nunca quebra a página */ }
   }
