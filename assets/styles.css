@@ -1725,14 +1725,8 @@ strong, b { font-weight: 580; }
   transition: all var(--duration) var(--easing);
   white-space: nowrap;
 }
-.cookie-btn-primary { background: var(--red); color: var(--paper); }
-.cookie-btn-primary:hover { background: var(--red-bright); }
-.cookie-btn-secondary {
-  background: transparent;
-  color: var(--paper);
-  border-color: rgba(246, 233, 225, 0.4);
-}
-.cookie-btn-secondary:hover { border-color: var(--paper); background: rgba(246, 233, 225, 0.08); }
+.cookie-btn-igual { background: var(--paper); color: var(--ink); border-color: var(--paper); min-height: 44px; min-width: 8rem; }
+.cookie-btn-igual:hover { background: #fff; }
 @media (max-width: 640px) {
   /* No celular o banner vai para o TOPO: embaixo ele cobria o botão
      flutuante do WhatsApp (.wa-float), que é o principal CTA das campanhas. */

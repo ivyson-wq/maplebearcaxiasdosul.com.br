@@ -14,7 +14,7 @@
 //  3. Bump de CACHE força invalidação completa do v1.
 //  4. skipWaiting + claim → atualização imediata sem reload.
 
-const CACHE = 'mb-caxias-v10'; // v10: CTAs novos das landing pages e grade do blog
+const CACHE = 'mb-caxias-v11'; // v11: aviso de cookies novo e código de atendimento em todo link de WhatsApp
 const PRECACHE = [
   '/',
   '/assets/styles.css',

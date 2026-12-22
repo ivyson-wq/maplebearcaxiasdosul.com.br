@@ -25,7 +25,7 @@
   <link rel="icon" type="image/x-icon" href="/assets/brand/favicon.ico?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png?v=3">
-  <script src="/assets/analytics.js?v=20260922" defer></script><script src="/assets/components.js" defer></script>
+  <script src="/assets/analytics.js?v=20261221" defer></script><script src="/assets/components.js?v=20261221" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,7 +78,8 @@
           <ul style="margin: var(--space-s) 0 var(--space-s) 1.5rem; line-height: 1.8;">
             <li><strong>Dados de formulário de visita:</strong> nome, WhatsApp, e-mail (opcional), idade do(a) filho(a), período preferido e mensagem livre — apenas quando você preenche o formulário em <a href="/visite/">/visite/</a>.</li>
             <li><strong>Dados de navegação anônima:</strong> via Google Analytics (G-7KN8ZP8NMF), coletamos páginas visitadas, tempo de permanência, origem do acesso, tipo de dispositivo e localização aproximada (cidade). IP é anonimizado conforme política GA.</li>
-            <li><strong>Cookies técnicos:</strong> usados para personalização básica e funcionamento do site.</li>
+            <li><strong>Atendimento (sem aceite):</strong> para atender o contato que você mesmo inicia, o site registra no sistema da escola as páginas abertas e a campanha indicada no endereço, com um código que vale só enquanto a aba está aberta. Os 8 primeiros caracteres desse código vão na mensagem de WhatsApp que o site preenche ("ref: …"); você pode apagá-los antes de enviar.</li>
+            <li><strong>Visitante que volta (só com o seu aceite):</strong> um identificador próprio da escola (cookie <code>lumied_visitante</code>), um número aleatório válido por 180 dias, mais o domínio do site de onde você veio e o código do clique no anúncio. Não usamos características do seu aparelho nem guardamos o seu endereço IP junto a ele. Se você entrar em contato, ligamos as páginas que você viu ao seu atendimento.</li>
           </ul>
         </div>
 
@@ -87,6 +88,7 @@
           <ul style="margin: var(--space-s) 0 var(--space-s) 1.5rem; line-height: 1.8;">
             <li><strong>Contato sobre matrícula:</strong> quando você preenche o formulário de visita, usamos os dados para entrar em contato (WhatsApp e/ou e-mail) e agendar sua visita guiada.</li>
             <li><strong>Análise e melhoria do site:</strong> dados anônimos do Google Analytics nos ajudam a entender quais conteúdos são mais úteis para as famílias e onde melhorar.</li>
+            <li><strong>Atendimento com contexto:</strong> quando você entra em contato, a equipe vê quais páginas e artigos foram visitados e de qual anúncio ou site você veio, para responder ao que interessa a você.</li>
             <li><strong>Comunicação relevante:</strong> com sua autorização explícita, podemos enviar informações sobre matrículas, eventos abertos e conteúdos pedagógicos.</li>
           </ul>
         </div>
@@ -95,7 +97,8 @@
           <h2 style="font-size: var(--step-2); font-weight: 450; margin-bottom: var(--space-s);">4. Com quem compartilhamos</h2>
           <p>Os seus dados não são vendidos nem cedidos para terceiros. Podemos compartilhar dados estritamente operacionais com:</p>
           <ul style="margin: var(--space-s) 0 var(--space-s) 1.5rem; line-height: 1.8;">
-            <li><strong>Google (Analytics e Ads):</strong> dados anonimizados de uso do site (Google Analytics) e, mediante o seu consentimento, dados de contato (e-mail/telefone) em formato criptografado (hash) para medição de conversões de anúncios — recurso "Conversões Otimizadas" do Google Ads. As tags de análise e publicidade só são carregadas <strong>depois</strong> que você aceita no banner de cookies. Tudo conforme as políticas do Google.</li>
+            <li><strong>Google (Analytics e Ads):</strong> dados anonimizados de uso do site (Google Analytics) e, mediante o seu consentimento, dados de contato (e-mail/telefone) em formato criptografado (hash) para medição de conversões de anúncios — recurso "Conversões Otimizadas" do Google Ads. A tag do Google é carregada em toda visita no modo de consentimento: sem o seu aceite ela não grava cookies e envia apenas sinais sem identificador. Tudo conforme as políticas do Google.</li>
+            <li><strong>Meta (Facebook e Instagram):</strong> o pixel de medição de anúncios só é carregado <strong>depois</strong> que você aceita no aviso de cookies.</li>
             <li><strong>Plataforma de gestão escolar:</strong> Lumied — sistema interno da escola que centraliza CRM, atendimento e gestão pedagógica.</li>
             <li><strong>Maple Bear Canadian Schools (Brasil):</strong> apenas dados agregados, para fins de planejamento da rede. Nunca dados pessoais identificáveis sem sua autorização.</li>
           </ul>
@@ -125,9 +128,11 @@
           <p>Aplicamos medidas técnicas razoáveis para proteger seus dados contra acesso não autorizado, perda ou alteração — incluindo HTTPS em todas as páginas, headers de segurança HTTP, criptografia em trânsito e em repouso no banco de dados, e acesso restrito por papel funcional.</p>
         </div>
 
-        <div>
+        <div id="cookies">
           <h2 style="font-size: var(--step-2); font-weight: 450; margin-bottom: var(--space-s);">8. Cookies</h2>
-          <p>Usamos cookies para fins essenciais (manter sua sessão se aplicável) e analíticos (Google Analytics). Ao continuar usando o site, você concorda com o uso desses cookies. Você pode bloqueá-los nas configurações do seu navegador a qualquer momento.</p>
+          <p>Cookies de medição e de anúncios (Google Analytics, Google Ads e Meta) e o identificador próprio de visitante só são gravados se você aceitar. Recusar não muda o funcionamento do site. O aceite pode ser retirado a qualquer momento no botão abaixo: o identificador próprio é apagado do seu navegador e do nosso registro, junto com o código do clique no anúncio.</p>
+          <p><button type="button" class="btn btn-secondary" data-preferencias-cookies>Preferências de cookies</button></p>
+          <p>Visitas que não viraram contato perdem o identificador próprio depois de 180 dias. O que foi ligado ao seu atendimento segue o prazo do item 5 e é apagado se você pedir.</p>
         </div>
 
         <div>
@@ -143,7 +148,7 @@
         </div>
 
         <p style="margin-top: var(--space-xl); padding-top: var(--space-l); border-top: 1px solid var(--line); font-size: 0.92rem; color: var(--ink-soft);">
-          <strong>Última atualização:</strong> 22 de maio de 2026.
+          <strong>Última atualização:</strong> 21 de dezembro de 2026.
         </p>
       </div>
     </section>

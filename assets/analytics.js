@@ -7,9 +7,9 @@
 //     tudo 'denied': sem cookie, sem identificador — pings sem estado, que
 //     é o que alimenta a conversão modelada. O banner manda o 'update'.
 //   • Meta Pixel continua atrás do "Aceitar" (não entende Consent Mode).
-//   • Sessão/pageview do Lumied (anônimos, first-party) saem no load —
-//     ver lumiedSessao(): sem isso a matrícula nunca volta pro Google.
-// O banner vive em components.js (chave mb_cookie_consent_v1) e chama
+//   • Sessão/pageview do Lumied (first-party) saem no load, sem código de
+//     anúncio; o identificador de quem volta só nasce com o aceite.
+// O banner vive em components.js (chave mb_cookie_consent_v2) e chama
 // window.mbConsentUpdate() + window.mbLoadTags().
 // ════════════════════════════════════════════════════════════════════
 
@@ -18,7 +18,9 @@
 
   var GA_ID = 'G-7KN8ZP8NMF';
   var PIXEL_ID = '1653706552580782'; // Meta Pixel Maple Bear Caxias do Sul
-  var CONSENT_KEY = 'mb_cookie_consent_v1';
+  // v2: o aviso passou a falar do identificador que reconhece quem volta, e só quem aceitar ESTE texto
+  // ganha um. A escolha antiga (v1) não vale para ele.
+  var CONSENT_KEY = 'mb_cookie_consent_v2';
   // Google Ads: conversão NATIVA do clique de WhatsApp. Antes o sinal só
   // chegava ao Ads pela importação do GA4 (generate_lead) — que atrasa e
   // modela. Com a tag própria o lance recebe o evento direto, e o
@@ -43,6 +45,10 @@
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
+
+  function aceitou() {
+    try { return localStorage.getItem(CONSENT_KEY) === 'accepted'; } catch (e) { return false; }
+  }
 
   var jaAceito = (function () {
     try { return localStorage.getItem(CONSENT_KEY) === 'accepted'; } catch (e) { return false; }
@@ -70,6 +76,8 @@
 
   // Chamado pelo banner (components.js) na decisão do usuário.
   window.mbConsentUpdate = function (aceito) {
+    if (aceito) aceitarVisitante();
+    else retirarVisitante();
     if (aceito) concederConsentimento();
     else gtag('consent', 'update', {
       ad_storage: 'denied', ad_user_data: 'denied',
@@ -115,25 +123,46 @@
   }
 
   // ── Lumied: sessão + pageview do site → CRM ────────────────────────
-  // Roda no CARREGAMENTO, antes do banner de cookies. Até 14/09/2026 vivia
-  // dentro de loadTags (só após "Aceitar"): 461 cliques pagos em 30 dias
-  // viraram 155 sessões no Lumied, e a matrícula nunca voltava pro Google.
-  // O que sai daqui é anônimo e first-party — caminho da página, um id de
-  // sessão aleatório (sessionStorage, morre com a aba) e os parâmetros da
-  // própria URL (utm/gclid) — finalidade funcional: atribuir o contato que
-  // a família mesma inicia no WhatsApp ("(ref: XXXX)"). Sem PII até ela se
-  // identificar. GA4 (cookies) e Meta Pixel seguem atrás do consentimento.
-  function lumiedSessao() {
-    if (window.__mbLumiedSessao) return;
-    window.__mbLumiedSessao = true;
+  // Roda no CARREGAMENTO, antes do banner de cookies (caminho da página, id de
+  // sessão aleatório que morre com a aba e utm da URL). Sem aceite NÃO vai o
+  // código do clique do anúncio e nada persiste depois de fechar a aba.
+  // Com o aceite: `consent: true`, o código do clique, o domínio de onde a
+  // pessoa veio e um identificador próprio (cookie `lumied_visitante`, 180
+  // dias), que reconhece quem volta. Retirar o aceite apaga o cookie e pede ao
+  // servidor para esquecer.
+  var LUMIED_URL = 'https://maplebearcaxias.lumied.com.br/api/track/pageview';
+  var VISITANTE_COOKIE = 'lumied_visitante';
+
+  function novoId() {
+    return (
+      (window.crypto && crypto.randomUUID && crypto.randomUUID()) ||
+      (String(Date.now()) + Math.random().toString(36).slice(2))
+    ).slice(0, 36);
+  }
+
+  function lerVisitante() {
+    var m = /(?:^|;\s*)lumied_visitante=([A-Za-z0-9-]{16,36})/.exec(document.cookie || '');
+    return m ? m[1] : '';
+  }
+
+  function gravarVisitante(valor, segundos) {
+    document.cookie = VISITANTE_COOKIE + '=' + valor + '; Max-Age=' + segundos
+      + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  }
+
+  function mandar(corpo) {
+    var payload = JSON.stringify(corpo);
+    var blob = new Blob([payload], { type: 'text/plain' });
+    if (navigator.sendBeacon) navigator.sendBeacon(LUMIED_URL, blob);
+    else fetch(LUMIED_URL, { method: 'POST', body: payload, keepalive: true, mode: 'no-cors' });
+  }
+
+  function lumiedEnviar(acao) {
     try {
       var LK = 'lumied_sessao';
       var sid = sessionStorage.getItem(LK);
       if (!sid) {
-        sid = (
-          (window.crypto && crypto.randomUUID && crypto.randomUUID()) ||
-          (String(Date.now()) + Math.random().toString(36).slice(2))
-        ).slice(0, 36);
+        sid = novoId();
         sessionStorage.setItem(LK, sid);
       }
       var lutm = {};
@@ -143,29 +172,60 @@
         if (v) lutm[p] = v.slice(0, 200);
       });
       // Identificadores de clique pago: sem eles a matrícula não volta pro
-      // Google (o OCI precisa de gclid). Persistidos na sessão porque o
-      // parâmetro só existe na PRIMEIRA página da visita.
-      ['gclid', 'wbraid', 'gbraid'].forEach(function (p) {
+      // Google (o OCI precisa de gclid). Guardados na aba porque o parâmetro só
+      // existe na PRIMEIRA página da visita; só saem daqui com o aceite.
+      var consentiu = aceitou();
+      ['gclid', 'wbraid', 'gbraid', 'fbclid'].forEach(function (p) {
         var v = lq.get(p);
         try {
           if (v) sessionStorage.setItem('mb_' + p, v.slice(0, 512));
           else v = sessionStorage.getItem('mb_' + p);
         } catch (e) { /* modo privado */ }
-        if (v) lutm[p] = String(v).slice(0, 512);
+        if (v && consentiu) lutm[p] = String(v).slice(0, 512);
       });
-      var lpayload = JSON.stringify({
+      var corpo = {
         escola: 'maplebearcaxias',
         path: (location.pathname || '/').slice(0, 300),
         sessao: sid,
-        utm: lutm
-      });
-      var lurl = 'https://maplebearcaxias.lumied.com.br/api/track/pageview';
-      var lblob = new Blob([lpayload], { type: 'text/plain' });
-      if (navigator.sendBeacon) navigator.sendBeacon(lurl, lblob);
-      else fetch(lurl, { method: 'POST', body: lpayload, keepalive: true, mode: 'no-cors' });
+        utm: lutm,
+        consent: consentiu
+      };
+      if (consentiu) {
+        var visitante = lerVisitante();
+        if (visitante) corpo.visitante = visitante;
+        try {
+          var de = document.referrer ? new URL(document.referrer).hostname : '';
+          if (de && de !== location.hostname) corpo.referencia = de.slice(0, 100);
+        } catch (e) { /* referência inválida */ }
+      }
+      if (acao) corpo.acao = acao;
+      mandar(corpo);
     } catch (e) { /* nunca quebra a página */ }
   }
-  lumiedSessao();
+
+  // aceite dado agora, com a página já registrada: completa a visita, sem contar outra
+  function aceitarVisitante() {
+    try {
+      if (!lerVisitante()) gravarVisitante(novoId(), 180 * 24 * 60 * 60);
+      lumiedEnviar('aceite');
+    } catch (e) { /* nunca quebra a página */ }
+  }
+
+  function retirarVisitante() {
+    try {
+      var visitante = lerVisitante();
+      if (!visitante) return;
+      gravarVisitante('', 0);
+      mandar({ escola: 'maplebearcaxias', visitante: visitante, acao: 'esquecer' });
+    } catch (e) { /* nunca quebra a página */ }
+  }
+
+  // quem aceitou antes e perdeu o cookie (ou o prazo venceu) ganha um novo antes do envio
+  try { if (jaAceito && !lerVisitante()) gravarVisitante(novoId(), 180 * 24 * 60 * 60); } catch (e) { /* noop */ }
+  if (!window.__mbLumiedSessao) {
+    window.__mbLumiedSessao = true;
+    lumiedEnviar();
+  }
 
   // Exposto pra components.js disparar assim que o usuário aceitar.
   window.mbLoadTags = loadTags;
@@ -284,6 +344,17 @@
     if (window.gtag) gtag('event', 'conversion', { send_to: AW_WHATSAPP });
     return carimbar(url);
   };
+
+  window.mbCarimbarWa = carimbar;
+
+  // O código vai também em quem abre em outra aba, segura o dedo ou copia o
+  // link (sem clique). Só carimba: a conversão continua sendo a do clique.
+  ['pointerdown', 'contextmenu', 'auxclick', 'focusin'].forEach(function (tipo) {
+    document.addEventListener(tipo, function (e) {
+      var link = e.target && e.target.closest && e.target.closest('a[href*="wa.me/' + WA_NUMERO + '"]');
+      if (link) link.href = carimbar(link.href);
+    }, { passive: true });
+  });
 
   // ── Track de cliques em WhatsApp automaticamente ───────────────────
   // (listener sempre ativo; sob Consent Mode o evento sai mesmo sem aceite)
