@@ -233,23 +233,26 @@
     });
   }
 
-  /* Cookie banner LGPD — exibido até o usuário aceitar/rejeitar */
-  const COOKIE_KEY = 'mb_cookie_consent_v1';
+  /* Cookie banner LGPD — exibido até o usuário aceitar/recusar; reaberto por "Preferências de cookies" */
+  const COOKIE_KEY = 'mb_cookie_consent_v2';
   const consent = (() => { try { return localStorage.getItem(COOKIE_KEY); } catch { return null; } })();
 
-  if (!consent && document.body) {
+  function mostrarAvisoDeCookies() {
+    if (!document.body || document.querySelector('.cookie-banner')) return;
     const banner = document.createElement('div');
     banner.className = 'cookie-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Aviso de cookies');
     banner.innerHTML = `
       <div class="cookie-text">
-        <strong>Usamos cookies</strong> para entender como o site é utilizado e melhorar sua experiência.
-        Saiba mais na <a href="/privacidade/">Política de Privacidade</a>.
+        <strong>Podemos usar cookies?</strong> Com o seu aceite, usamos cookies do Google e da Meta para medir
+        visitas e anúncios, e um identificador da própria escola, válido por até 180 dias, que reconhece quando você
+        volta. Se você entrar em contato, ligamos as páginas que você viu ao seu atendimento. Se recusar, o site
+        funciona normalmente. <a href="/privacidade/">Política de Privacidade</a>.
       </div>
       <div class="cookie-actions">
-        <button type="button" class="cookie-btn cookie-btn-secondary" data-consent="rejected">Rejeitar</button>
-        <button type="button" class="cookie-btn cookie-btn-primary" data-consent="accepted">Aceitar todos</button>
+        <button type="button" class="cookie-btn cookie-btn-igual" data-consent="rejected">Recusar</button>
+        <button type="button" class="cookie-btn cookie-btn-igual" data-consent="accepted">Aceitar</button>
       </div>
     `;
     document.body.appendChild(banner);
@@ -281,6 +284,23 @@
       }
     });
   }
+
+  if (!consent) mostrarAvisoDeCookies();
+
+  /* Retirar ou mudar a escolha: link no rodapé e botão da Política de Privacidade */
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-preferencias-cookies]')) return;
+    e.preventDefault();
+    mostrarAvisoDeCookies();
+  });
+  document.querySelectorAll('.site-footer .footer-grid > div:last-child').forEach((col) => {
+    if (col.querySelector('[data-preferencias-cookies]')) return;
+    const link = document.createElement('a');
+    link.href = '/privacidade/#cookies';
+    link.setAttribute('data-preferencias-cookies', '');
+    link.textContent = 'Preferências de cookies';
+    col.appendChild(link);
+  });
 
   /* Garante link de Privacidade no footer (idempotente) */
   document.querySelectorAll('.site-footer .footer-grid > div:last-child').forEach((col) => {

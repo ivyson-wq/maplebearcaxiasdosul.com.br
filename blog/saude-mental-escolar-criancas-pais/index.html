@@ -247,8 +247,8 @@
   <link rel="icon" type="image/x-icon" href="/assets/brand/favicon.ico?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png?v=3">
-  <script src="/assets/analytics.js?v=20260922" defer></script>
-  <script src="/assets/components.js" defer></script>
+  <script src="/assets/analytics.js?v=20261221" defer></script>
+  <script src="/assets/components.js?v=20261221" defer></script>
   <style>
     /* Blog post — coexiste com /assets/styles.css (header/footer do design system).
        O conteúdo do <article> mantém sua tipografia/cores próprias inline. */
@@ -754,7 +754,8 @@ function handleExitCapture(e){
 
 function sendLead(name,phone,slug,source){
   var msg='Ol%C3%A1!%20Vim%20do%20artigo%20'+ encodeURIComponent(slug) +'%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Maple%20Bear.%20Meu%20nome%20%C3%A9%20'+ encodeURIComponent(name);
-  window.open('https://wa.me/5554996243857?text='+msg,'_blank');
+  var url='https://wa.me/5554996243857?text='+msg;
+  window.open(window.mbWhatsApp?window.mbWhatsApp(url,'blog-saude-mental'):url,'_blank');
 }
 
 (function(){
