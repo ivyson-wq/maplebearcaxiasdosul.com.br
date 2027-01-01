@@ -7,10 +7,11 @@ Regras: um tema por artigo; antes de escrever, conferir em /blog/ que não exist
 (ver a lista em sitemap.xml); marcar aqui como FEITO com a data e o slug.
 
 ## A escrever (ordem de prioridade)
-1. Escola canadense: o que a família quer saber quando busca isso (busca: "escola canadense" — 22 impressões, posição 13, do Search Console)
-2. Creche caxias do sul: o que a família quer saber quando busca isso (busca: "creche caxias do sul" — 44 impressões, posição 11, do Search Console)
-3. Escola em caxias do sul: o que a família quer saber quando busca isso (busca: "escola em caxias do sul" — 32 impressões, posição 6, do Search Console)
-4. Ensino fundamental anos finais bilíngue: o que a família quer saber quando busca isso (busca: "ensino fundamental anos finais bilíngue" — 29 impressões, posição 12, do Search Console)
+1. Creche caxias do sul: o que a família quer saber quando busca isso (busca: "creche caxias do sul" — 44 impressões, posição 11, do Search Console)
+2. Escola em caxias do sul: o que a família quer saber quando busca isso (busca: "escola em caxias do sul" — 32 impressões, posição 6, do Search Console)
+3. Ensino fundamental anos finais bilíngue: o que a família quer saber quando busca isso (busca: "ensino fundamental anos finais bilíngue" — 29 impressões, posição 12, do Search Console)
+4. Escola bilíngue prepara para enem: o que a família quer saber quando busca isso (busca: "escola bilíngue prepara para enem" — 21 impressões, posição 8, do Search Console)
+5. Escola bilíngue em federação: o que a família quer saber quando busca isso (busca: "escola bilíngue em federação" — 20 impressões, posição 14, do Search Console)
 
 ## Feitos
 - 2026-09-15 — /blog/escolinha-infantil-caxias-do-sul-como-escolher/ (escolinha infantil caxias do sul)
@@ -22,3 +23,4 @@ Regras: um tema por artigo; antes de escrever, conferir em /blog/ que não exist
 - 2026-11-15 — /blog/escola-infantil-perto-de-mim-caxias-do-sul/ (Educação infantil perto de mim: como pesar distância, trânsito e rotin)
 - 2026-12-02 — /blog/escola-infantil-farroupilha-caxias-do-sul/ (Escola infantil em Caxias para quem trabalha na Serra/Farroupilha: rot)
 - 2026-12-16 — /blog/o-que-e-escola-bilingue-caxias-do-sul/ (Escola bilíngue: o que é, como funciona no dia a dia e o que muda para)
+- 2027-01-01 — /blog/escola-canadense-caxias-do-sul/ (Escola canadense: o que a família quer saber quando busca isso (busca:)
